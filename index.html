@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>친환경 건축 자재 분자 구조 조립 시뮬레이터 | Toss Securities</title>
+  <meta name="description" content="포름산, 메탄올, 에틸렌 등 친환경 건축 자재 분자의 루이스 전자점식 조립 및 VSEPR 기반 3D 분자 기하학 학습 웹앱입니다.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Outfit & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Start Screen Overlay -->
+  <div class="start-screen-overlay" id="start-screen">
+    <div class="start-card">
+      <div class="start-logo">
+        <span class="brand-logo-dot"></span>
+        <span class="start-logo-text">Toss Securities Eco-Chemistry Lab</span>
+      </div>
+      <h1 class="start-title">친환경 건축 자재<br>루이스 전자점식 & 3D 분자 구조 조립</h1>
+      <p class="start-description">
+        본 시뮬레이터는 천연 건축 바인더 및 자재에 사용되는 주요 분자들인<br>
+        <strong>포름산(HCOOH), 메탄올(CH₃OH), 에틸렌(C₂H₄)</strong>의 화학 구조를<br>
+        퍼즐 조립 방식으로 결합해 보며 루이스 전자점식과 3D 기하 구조를 탐구하는 학습 도구입니다.
+      </p>
+      <button class="btn btn-brand start-btn" id="btn-start-simulation">
+        실험 시작하기
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header" id="nav-header">
+      <div class="brand-area">
+        <span class="brand-logo-dot"></span>
+        <h1>Toss Securities <span>Molecular Design Lab</span></h1>
+      </div>
+      <div class="header-status" id="system-status-indicator">DESIGNING ECO-BONDERS</div>
+    </header>
+
+    <!-- App Main Body -->
+    <main class="workspace-layout">
+      
+      <!-- Top / Mission Selector Board -->
+      <section class="mission-card">
+        <div class="mission-header">
+          <h2>친환경 자재 분자 조립 미션</h2>
+          <span class="mission-tag">수행평가 - 루이스 분자 구조</span>
+        </div>
+        <p class="mission-desc">
+          목재 바인더나 천연 도료에 쓰이는 물질을 조립해 보세요. 원자를 격자판에 올린 뒤 결합 도구로 전자쌍을 묶어 <strong>옥텟 규칙(H는 2개, C/O는 8개 최외각 전자)</strong>을 만족시키는 분자를 완성하는 것이 미션입니다.
+        </p>
+        
+        <!-- Mission Molecule Tabs -->
+        <div class="molecule-selector-row">
+          <button class="btn-molecule active" id="btn-mol-hcooh" data-mol="HCOOH">
+            <strong>포름산 (HCOOH)</strong>
+            <span>천연 목재 바인더 성분</span>
+          </button>
+          <button class="btn-molecule" id="btn-mol-ch3oh" data-mol="CH3OH">
+            <strong>메탄올 (CH₃OH)</strong>
+            <span>무독성 천연 용제 원료</span>
+          </button>
+          <button class="btn-molecule" id="btn-mol-c2h4" data-mol="C2H4">
+            <strong>에틸렌 (C₂H₄)</strong>
+            <span>친환경 수지 합성 단위체</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom Panel: Split screen (Workspace VS 3D/2D Result Analyzer) -->
+      <div class="three-column-grid">
+        
+        <!-- Column 1: Workspace Palette & interactive grid assembly -->
+        <div class="panel-card" style="display: flex; flex-direction: column; gap: 16px;">
+          <h3>1단계: 분자 구조 조립 캔버스</h3>
+          
+          <!-- Palette tool select -->
+          <div class="palette-container">
+            <span class="palette-label">도구 / 원소 선택</span>
+            <div class="palette-tools">
+              <button class="tool-btn active" id="tool-select-c" data-tool="C">
+                <span class="atom-dot" style="background-color: #f2f6ff;"></span> C (탄소)
+              </button>
+              <button class="tool-btn" id="tool-select-h" data-tool="H">
+                <span class="atom-dot" style="background-color: #6366f1;"></span> H (수소)
+              </button>
+              <button class="tool-btn" id="tool-select-o" data-tool="O">
+                <span class="atom-dot" style="background-color: #dc2e47;"></span> O (산소)
+              </button>
+              <button class="tool-btn" id="tool-select-bond" data-tool="BOND" style="border-color: #f59e0b; color: #f59e0b;">
+                🔗 결합 연결
+              </button>
+              <button class="tool-btn" id="tool-select-eraser" data-tool="ERASE" style="border-color: #ef4444; color: #ef4444;">
+                🧹 원자 지우개
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive snap grid workboard -->
+          <div class="canvas-container" style="background-color: #101013; padding: 10px;">
+            <div class="grid-board" id="grid-board">
+              <!-- JS will inject cells for 5x5 grid -->
+            </div>
+          </div>
+          
+          <button class="btn btn-outline" id="btn-clear-board">
+            격자판 비우기
+          </button>
+        </div>
+
+        <!-- Column 2: 2D Dot Analyser & 3D 기하 구조 VSEPR -->
+        <div class="panel-card span-two-columns" style="display: flex; flex-direction: column; gap: 16px;">
+          <h3>2단계: 분자식 실시간 분석 및 VSEPR 3D 시각화</h3>
+          
+          <div class="split-view" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; flex: 1;">
+            
+            <!-- Left sub: Real-time validation info -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="eq-step-container">
+                <div class="eq-step-header">
+                  <h4 id="target-mol-formula">포름산 (HCOOH) 조립 가이드</h4>
+                </div>
+                <p class="equation-desc" id="target-mol-desc" style="font-size: 12px; margin-top: 4px; line-height: 1.5;">
+                  가이드: C를 중심에 두고, 양옆에 O를 두며 H들을 알맞게 단일 결합으로 연결해 보세요. 옥텟 규칙을 만족시키려면 하나의 C=O 이중 결합이 필요합니다.
+                </p>
+              </div>
+
+              <!-- Stability & octet indicators -->
+              <div class="eq-step-container" style="background-color: var(--tw-semantic-color-bg-surface100); padding: 14px;">
+                <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">실시간 결합 규칙 확인</h4>
+                
+                <!-- Status List -->
+                <ul class="validation-list" style="list-style: none; font-size: 12px; display: flex; flex-direction: column; gap: 8px;">
+                  <li id="valid-atom-count">❌ 원자 개수 미달</li>
+                  <li id="valid-octet-c">❌ 탄소(C)의 옥텟 규칙 불만족</li>
+                  <li id="valid-octet-o">❌ 산소(O)의 옥텟 규칙 불만족</li>
+                  <li id="valid-octet-h">❌ 수소(H)의 듀엣 규칙 불만족</li>
+                </ul>
+              </div>
+
+              <!-- Hint question card -->
+              <div class="hint-card eq-step-container hidden" id="quiz-hint-box" style="border-color: rgba(245, 158, 11, 0.3); background-color: rgba(245, 158, 11, 0.03);">
+                <span class="phase-title-badge" style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; margin-bottom: 8px;">탐구 유도 힌트 퀴즈</span>
+                <p id="quiz-hint-question" style="font-size: 12px; font-weight: 600; margin-bottom: 8px; line-height: 1.4;"></p>
+                <div class="hint-options" id="quiz-hint-options" style="display: flex; flex-direction: column; gap: 6px;">
+                  <!-- Options injected by JS -->
+                </div>
+                <div id="quiz-hint-feedback" style="font-size: 11px; margin-top: 8px; font-weight: 700; color: #10b981;"></div>
+              </div>
+            </div>
+
+            <!-- Right sub: 3D rotating visualizer -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="canvas-container" style="flex: 1; min-height: 250px; background-color: #101013;">
+                <canvas id="threeDCanvas" width="340" height="250" style="cursor: grab;"></canvas>
+                <div style="position: absolute; bottom: 8px; right: 8px; font-size: 9px; color: var(--text-tertiary); background: rgba(0,0,0,0.6); padding: 2px 6px; border-radius: 4px; pointer-events: none;">
+                  마우스로 드래그하여 회전 가능
+                </div>
+              </div>
+              <div class="legend-container" style="margin-top: 0;">
+                <div class="legend-item"><span class="legend-color" style="background-color: #555562; border-radius: 50%;"></span><span>C (Black)</span></div>
+                <div class="legend-item"><span class="legend-color" style="background-color: #6366f1; border-radius: 50%;"></span><span>H (Blue)</span></div>
+                <div class="legend-item"><span class="legend-color" style="background-color: #dc2e47; border-radius: 50%;"></span><span>O (Red)</span></div>
+              </div>
+              <button class="btn btn-brand" id="btn-submit-molecule">
+                구조식 제출 및 검증
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 Toss Securities Chemistry Education & Molecular Design. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

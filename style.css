@@ -1,0 +1,531 @@
+/* Toss Securities Custom Design System Tokens */
+:root {
+  --tw-semantic-color-fill-brand-default: #6366f1; /* Toss Blue */
+  --tw-semantic-color-fill-brand-defaultHover: #4f46e5;
+  --tw-semantic-color-fill-brand-defaultPressed: #3730a3;
+  --tw-semantic-color-txt-brand: #818cf8;
+
+  --tw-semantic-color-fill-positive-default: #dc2e47; /* RED */
+  --tw-semantic-color-fill-positive-defaultHover: #b91c1c;
+  --tw-semantic-color-txt-positive: #f87171;
+
+  --tw-semantic-color-fill-negative-default: #6366f1; /* BLUE */
+  --tw-semantic-color-txt-negative: #60a5fa;
+
+  /* Surface / Backgrounds (Darkroom) */
+  --tw-semantic-color-bg-surface100: #101013; /* Deepest floor */
+  --bg-body-composite: rgb(23, 23, 28); /* Body background */
+  --tw-semantic-color-bg-overlay300: #202025; /* Panels */
+  --tw-semantic-color-component-panel-borderOuter: rgba(214, 224, 239, 0.09);
+
+  /* Text Roles */
+  --tw-semantic-color-txt-neutral-primary: rgba(242, 246, 255, 0.9);
+  --text-secondary: rgba(253, 253, 254, 0.89);
+  --text-tertiary: rgba(242, 242, 255, 0.47);
+  --body-default-rendered: rgb(195, 195, 198);
+  --tw-semantic-color-txt-staticWhite: #FFFFFF;
+
+  /* Font Families */
+  --font-primary: "Outfit", "Noto Sans KR", sans-serif;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-pill: 32px;
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+}
+
+body {
+  background-color: var(--bg-body-composite);
+  color: var(--body-default-rendered);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-size: 15px;
+}
+
+.app-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: rgba(20, 20, 25, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: var(--radius-card);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--tw-semantic-color-fill-brand-default);
+}
+
+.brand-area h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tw-semantic-color-txt-neutral-primary);
+  letter-spacing: -0.02em;
+}
+
+.brand-area h1 span {
+  font-weight: 400;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+.header-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tw-semantic-color-txt-brand);
+  background-color: rgba(99, 102, 241, 0.1);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+/* Mission Dashboard Card */
+.mission-card {
+  background-color: var(--tw-semantic-color-bg-overlay300);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+
+.mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.mission-tag {
+  background-color: var(--tw-semantic-color-fill-brand-default);
+  color: var(--tw-semantic-color-txt-staticWhite);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.mission-card h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tw-semantic-color-txt-neutral-primary);
+}
+
+.mission-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Molecule Tabs */
+.molecule-selector-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.btn-molecule {
+  background-color: var(--tw-semantic-color-bg-surface100);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: var(--radius-card);
+  padding: 12px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn-molecule strong {
+  font-size: 14.5px;
+  color: var(--tw-semantic-color-txt-neutral-primary);
+}
+
+.btn-molecule span {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.btn-molecule.active {
+  border-color: var(--tw-semantic-color-fill-brand-default);
+  background-color: rgba(99, 102, 241, 0.05);
+}
+
+.btn-molecule:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Workspace Layout */
+.workspace-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.three-column-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .three-column-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.span-two-columns {
+  grid-column: span 1;
+}
+
+/* Panels */
+.panel-card {
+  background-color: var(--tw-semantic-color-bg-overlay300);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.panel-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tw-semantic-color-txt-neutral-primary);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 10px;
+}
+
+.canvas-container {
+  background-color: var(--tw-semantic-color-bg-surface100);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 2D Interactive Grid Board */
+.grid-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 4px;
+  width: 280px;
+  height: 280px;
+  position: relative;
+}
+
+.grid-cell {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.grid-cell:hover {
+  background-color: rgba(99, 102, 241, 0.05);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* Atom node */
+.atom-node {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #101013;
+  user-select: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 10;
+}
+
+.atom-node.C { background-color: #f2f6ff; }
+.atom-node.H { background-color: #818cf8; color: #ffffff; }
+.atom-node.O { background-color: #dc2e47; color: #ffffff; }
+
+/* Selected atom highlight for bonding */
+.atom-node.selected {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Non-bonding valence electrons (dots around atom) */
+.valence-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: #f59e0b;
+  border-radius: 50%;
+  z-index: 15;
+}
+
+/* SVG Overlay for drawing bond lines */
+.bond-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Palette Tools */
+.palette-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.palette-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+.palette-tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tool-btn {
+  background-color: var(--tw-semantic-color-bg-surface100);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: var(--radius-input);
+  padding: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--body-default-rendered);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.tool-btn.active {
+  border-color: var(--tw-semantic-color-fill-brand-default);
+  background-color: rgba(99, 102, 241, 0.08);
+  color: var(--tw-semantic-color-txt-neutral-primary);
+}
+
+.atom-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-brand {
+  background-color: var(--tw-semantic-color-fill-brand-default);
+  color: #ffffff;
+}
+
+.btn-brand:hover {
+  background-color: var(--tw-semantic-color-fill-brand-defaultHover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  color: var(--body-default-rendered);
+}
+
+.btn-outline:hover {
+  background-color: rgba(255,255,255,0.02);
+}
+
+/* Formula step card style */
+.eq-step-container {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  background-color: var(--tw-semantic-color-bg-surface100);
+}
+
+.eq-step-header h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--tw-semantic-color-txt-neutral-primary);
+}
+
+.equation-desc {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  line-height: 1.45;
+}
+
+.validation-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Interactive Hint option buttons */
+.hint-opt-btn {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  text-align: left;
+  color: var(--body-default-rendered);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hint-opt-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.hint-card.hidden {
+  display: none !important;
+}
+
+.legend-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+}
+
+/* Overlay and cards for start overlay */
+.start-screen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(16, 16, 19, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.start-screen-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.start-card {
+  background-color: var(--tw-semantic-color-bg-overlay300);
+  border: 1px solid var(--tw-semantic-color-component-panel-borderOuter);
+  border-radius: var(--radius-card);
+  padding: 40px;
+  max-width: 550px;
+  width: 90%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.start-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-logo-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tw-semantic-color-txt-brand);
+}
+
+.start-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--tw-semantic-color-txt-neutral-primary);
+  line-height: 1.35;
+}
+
+.start-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  border-top: 1px solid rgba(255,255,255,0.03);
+  margin-top: 20px;
+}
